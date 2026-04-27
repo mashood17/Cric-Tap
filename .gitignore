@@ -1,0 +1,37 @@
+# ───── Node modules ─────
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# ───── Build outputs ─────
+client/dist/
+server/dist/
+dist/
+build/
+
+# ───── Environment variables ─────
+.env
+.env.*
+!*.env.example
+
+# ───── Logs ─────
+*.log
+logs/
+
+# ───── Vite cache ─────
+client/.vite/
+
+# ───── OS files ─────
+.DS_Store
+Thumbs.db
+
+# ───── Editor settings ─────
+.vscode/
+.idea/
+
+# ───── Cache / coverage ─────
+.cache/
+coverage/
+
+# ───── Optional (future) ─────
+uploads/

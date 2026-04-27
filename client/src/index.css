@@ -1,0 +1,124 @@
+/*
+ * index.css — CrickTap global resets
+ *
+ * KEPT MINIMAL ON PURPOSE.
+ * Component styles live inside each .jsx file (inline styles + scoped <style> tags).
+ * Global file only handles things that must be consistent across ALL pages:
+ * - scroll behaviour
+ * - tap highlight removal
+ * - font smoothing
+ * - safe area insets
+ * - prevent overscroll bounce (kills the "app feel" on iOS)
+ */
+
+:root {
+  --bg:           #0d0d0d;
+  --surface-1:    #141414;
+  --surface-2:    #1c1c1c;
+  --surface-3:    #282828;
+  --border:       #2a2a2a;
+  --accent:       #c8ff00;
+  --accent-dim:   #c8ff0014;
+  --text-primary: #f0f0f0;
+  --text-muted:   #555;
+  --green:        #22c55e;
+  --amber:        #f59e0b;
+  --red:          #ef4444;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Prevent font size inflation on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Prevent overscroll bounce — makes it feel native on iOS/Android */
+  overscroll-behavior: none;
+
+  /* Prevent horizontal scroll from accidental swipe */
+  overflow-x: hidden;
+}
+
+/* Remove tap flash on ALL interactive elements */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation; /* removes 300ms delay on mobile */
+  user-select: none;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+/* Smooth scroll for all scrollable containers */
+* {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+*::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Full height for the app shell */
+#root {
+  min-height: 100dvh;
+  /* dvh = dynamic viewport height — correct on mobile with browser chrome */
+}
+
+/* ── Global animations — used across all pages ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scoreFlash {
+  0%   { color: var(--accent); }
+  100% { color: var(--text-primary); }
+}
+
+@keyframes boltPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 2px #22c55e33; }
+  50%       { box-shadow: 0 0 0 4px #22c55e22; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes chipPop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
